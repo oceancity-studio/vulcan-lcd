@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+
+      - name: The lock file matches pyproject.toml
+        run: uv lock --check
+
+      - name: Install and run the tests
+        run: |
+          uv sync --locked
+          uv run pytest -q
+
+      - name: Build the wheel and the sdist
+        run: uv build
+
+      - name: Run the tests against the built wheel, in a clean environment
+        run: uv run --isolated --no-project --with dist/*.whl --with pytest pytest tests -q

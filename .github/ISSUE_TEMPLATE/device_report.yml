@@ -1,0 +1,60 @@
+name: Hardware report
+description: Tell everyone what works (or does not) on your screen.
+title: "[hardware] "
+labels: ["hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The second-generation path of this library was verified on exactly one
+        screen. Reports from other screens, good or bad, help everyone who
+        owns one. Thank you.
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card
+      placeholder: e.g. iGame RTX 5070 Ti Vulcan
+    validations:
+      required: true
+  - type: dropdown
+    id: generation
+    attributes:
+      label: Screen generation
+      description: Device Manager, "USB Serial Device", Details, Hardware Ids.
+      options:
+        - Second generation / LCD3 (USB 18D1:D002)
+        - First batch / LCD2 (USB 0C45:9830)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version
+      description: The "major" and "minor" values printed by examples/01_find_screen.py.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - Linux
+        - macOS
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: What did you try?
+      options:
+        - label: Find the screen (examples/01_find_screen.py)
+        - label: Upload an H.264 clip (examples/02_upload_and_play.py)
+        - label: Keep a clip on screen (examples/03_keep_alive.py)
+        - label: Delete a file
+        - label: Set the brightness
+        - label: Use it from Linux or macOS
+  - type: textarea
+    id: result
+    attributes:
+      label: What worked, and what did not?
+      description: Error messages, surprises, anything that looked wrong on the screen.
+    validations:
+      required: true

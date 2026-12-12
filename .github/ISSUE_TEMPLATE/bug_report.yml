@@ -1,0 +1,62 @@
+name: Bug report
+description: Something does not work the way the README says it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The more of the questions below you can answer,
+        the faster this gets fixed. Nothing except the first box is mandatory.
+
+        **If the problem can damage the screen or the files on it, please do
+        not file it here.** Use "Report a vulnerability" under the Security
+        tab instead, so it can be fixed before it is widely known.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you get instead? Paste the full error message.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The code that shows the problem
+      description: A few lines are enough. Remove anything private.
+      render: python
+  - type: dropdown
+    id: generation
+    attributes:
+      label: Screen generation
+      options:
+        - Second generation / LCD3 (USB 18D1:D002)
+        - First batch / LCD2 (USB 0C45:9830)
+        - Not sure
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card
+      placeholder: e.g. iGame RTX 5070 Ti Vulcan
+  - type: textarea
+    id: state
+    attributes:
+      label: Output of query_state()
+      description: Leave this out if the screen cannot be reached at all.
+      render: python
+  - type: input
+    id: version
+    attributes:
+      label: vulcan-lcd version
+      description: python -c "import vulcan_lcd; print(vulcan_lcd.__version__)"
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: e.g. Windows 11, Ubuntu 24.04
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before filing
+      options:
+        - label: The vendor service (iGameCenterService) was stopped while I ran this.
+        - label: I tried with the latest version of vulcan-lcd.
