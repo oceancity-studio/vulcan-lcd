@@ -1,5 +1,9 @@
 # vulcan-lcd
 
+[![PyPI](https://img.shields.io/pypi/v/vulcan-lcd)](https://pypi.org/project/vulcan-lcd/)
+[![CI](https://github.com/oceancity-studio/vulcan-lcd/actions/workflows/ci.yml/badge.svg)](https://github.com/oceancity-studio/vulcan-lcd/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 [English](#english)
 
 非官方的 Python 驱动，用来控制七彩虹 iGame 火神显卡（RTX 50 系）侧面的
